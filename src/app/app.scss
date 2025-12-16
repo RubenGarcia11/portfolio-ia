@@ -1,0 +1,14 @@
+/* App-level styles */
+:host {
+    display: block;
+}
+
+app-root {
+    display: block;
+    min-height: 100vh;
+}
+
+main {
+    display: block;
+    min-height: calc(100vh - 70px);
+}

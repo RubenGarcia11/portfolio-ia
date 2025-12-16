@@ -1,0 +1,35 @@
+<section class="skill-tree" aria-labelledby="skill-tree-title">
+    <div class="skill-tree__header">
+        <h2 id="skill-tree-title">Árbol de Habilidades</h2>
+        <p class="skill-tree__subtitle">Explora el progreso en los temas de Inteligencia Artificial</p>
+    </div>
+
+    <div class="skill-tree__container" #treeContainer>
+        <!-- SVG para conexiones -->
+        <svg class="skill-tree__connections" aria-hidden="true">
+            <defs>
+                <linearGradient id="connectionGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="var(--primary-color)" stop-opacity="0.6" />
+                    <stop offset="100%" stop-color="var(--primary-color)" stop-opacity="0.2" />
+                </linearGradient>
+            </defs>
+            @for (path of svgPaths(); track $index) {
+            <path [attr.d]="path" stroke="url(#connectionGradient)" stroke-width="2" fill="none"
+                class="connection-path" />
+            }
+        </svg>
+
+        <!-- Niveles del árbol -->
+        @for (level of levels(); track level) {
+        <div class="skill-tree__level">
+            <span class="level-label">Nivel {{ level }}</span>
+            <div class="skill-tree__row">
+                @for (skill of skillsByLevel()[level]; track skill.id) {
+                <app-skill-node [skill]="skill" [isAvailable]="isSkillAvailable(skill)"
+                    [attr.data-skill-id]="skill.id" />
+                }
+            </div>
+        </div>
+        }
+    </div>
+</section>

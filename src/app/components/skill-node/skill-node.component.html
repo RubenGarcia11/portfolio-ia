@@ -1,0 +1,14 @@
+<div class="skill-node" (mouseenter)="showTooltip = true" (mouseleave)="showTooltip = false"
+  (focus)="showTooltip = true" (blur)="showTooltip = false" (click)="navigateToSkill()"
+  (keydown.enter)="navigateToSkill()" tabindex="0" role="button"
+  [attr.aria-label]="skill.title + ': ' + skill.description">
+
+  <span class="skill-icon" aria-hidden="true">{{ skill.icon }}</span>
+  <span class="skill-title">{{ skill.title }}</span>
+
+  <div class="tooltip" *ngIf="showTooltip" role="tooltip">
+    <h4>{{ skill.title }}</h4>
+    <p>{{ skill.description }}</p>
+    <span class="status-badge">Click para ver →</span>
+  </div>
+</div>

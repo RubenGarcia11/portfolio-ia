@@ -1,0 +1,238 @@
+<article class="article-page">
+    <div class="article-header">
+        <a routerLink="/" class="back-link">
+            <span aria-hidden="true">←</span> Volver al árbol
+        </a>
+
+        <span class="article-badge raspberry">Nivel 2</span>
+        <h1 class="article-title">Configuración Inicial Raspberry Pi</h1>
+        <p class="article-meta">Ampliación de Sistemas Informáticos</p>
+    </div>
+
+    <div class="article-content">
+        <!-- Introducción -->
+        <section class="content-section">
+            <h2>Introducción</h2>
+            <p>
+                En el ámbito de la asignatura Ampliación de Sistemas Informáticos, la capacidad para integrar
+                <strong>arquitecturas de hardware heterogéneas</strong> es una competencia crítica. El presente
+                documento
+                detalla el diseño, configuración y despliegue de un clúster de computación distribuida orientado a
+                tareas de Inteligencia Artificial (IA).
+            </p>
+            <p>
+                El núcleo de esta infraestructura reside en la implementación de una <strong>Raspberry Pi 500</strong>
+                como nodo controlador y gestor de orquestación. Este dispositivo actúa como enlace central para
+                coordinar cargas de trabajo entre dos arquitecturas de alto rendimiento con propósitos distintos:
+            </p>
+
+            <ul class="feature-list">
+                <li>
+                    <strong>Nvidia Jetson Orin Nano</strong>: aprovechando su arquitectura GPU dedicada para la
+                    aceleración de inferencia y entrenamiento de modelos en el borde (Edge AI).
+                </li>
+                <li>
+                    <strong>Mac Mini</strong>: integrando la potencia de los procesadores Apple Silicon para el
+                    preprocesamiento de datos y tareas de computación general.
+                </li>
+            </ul>
+
+            <div class="info-box">
+                <span class="info-icon">🎯</span>
+                <p>
+                    El objetivo de esta práctica es demostrar la viabilidad técnica de sistemas colaborativos
+                    multiplataforma, optimizando el flujo de datos y el reparto de recursos computacionales
+                    en entornos de IA.
+                </p>
+            </div>
+        </section>
+
+        <!-- Arquitectura -->
+        <section class="content-section">
+            <h2>Arquitectura del Sistema</h2>
+            <div class="architecture-diagram">
+                <div class="node master">
+                    <span class="node-icon">🍓</span>
+                    <span class="node-title">Raspberry Pi 500</span>
+                    <span class="node-role">Orquestador</span>
+                </div>
+                <div class="connections">
+                    <div class="connection-line"></div>
+                    <div class="connection-line"></div>
+                </div>
+                <div class="workers">
+                    <div class="node worker">
+                        <span class="node-icon">🟢</span>
+                        <span class="node-title">Jetson Nano</span>
+                        <span class="node-role">GPU / Edge AI</span>
+                    </div>
+                    <div class="node worker">
+                        <span class="node-icon">🍎</span>
+                        <span class="node-title">Mac Mini</span>
+                        <span class="node-role">Apple Silicon</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Paso a paso -->
+        <section class="content-section">
+            <h2>Paso a Paso</h2>
+
+            <div class="step-with-image">
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <div class="step-content">
+                        <h3>Preparación del Hardware</h3>
+                        <p>Configuración inicial de la Raspberry Pi 500 con Raspberry Pi OS.</p>
+                    </div>
+                </div>
+                <div class="image-gallery">
+                    <figure class="gallery-item">
+                        <img appLightbox src="/assets/images/raspberry/paso-1.webp" alt="Preparación del hardware Raspberry Pi"
+                            loading="lazy">
+                    </figure>
+                    <figure class="gallery-item">
+                        <img appLightbox src="/assets/images/raspberry/paso-2.webp" alt="Raspberry Pi 500" loading="lazy">
+                    </figure>
+                </div>
+            </div>
+
+            <div class="step-with-image">
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <div class="step-content">
+                        <h3>Instalación del Sistema Operativo</h3>
+                        <p>Instalación de Raspberry Pi OS mediante Raspberry Pi Imager.</p>
+                    </div>
+                </div>
+                <div class="image-gallery">
+                    <figure class="gallery-item">
+                        <img appLightbox src="/assets/images/raspberry/paso-3.webp" alt="Instalación del sistema operativo"
+                            loading="lazy">
+                    </figure>
+                    <figure class="gallery-item">
+                        <img appLightbox src="/assets/images/raspberry/paso-4.webp" alt="Configuración inicial" loading="lazy">
+                    </figure>
+                </div>
+            </div>
+
+            <div class="step-with-image">
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <div class="step-content">
+                        <h3>Configuración de Red</h3>
+                        <p>Establecimiento de conexiones SSH entre todos los nodos del clúster.</p>
+                    </div>
+                </div>
+                <div class="image-gallery">
+                    <figure class="gallery-item">
+                        <img appLightbox src="/assets/images/raspberry/paso-5.webp" alt="Configuración de red" loading="lazy">
+                    </figure>
+                    <figure class="gallery-item">
+                        <img appLightbox src="/assets/images/raspberry/paso-6.webp" alt="Conexión SSH" loading="lazy">
+                    </figure>
+                </div>
+            </div>
+
+            <div class="step-with-image">
+                <div class="step">
+                    <span class="step-number">4</span>
+                    <div class="step-content">
+                        <h3>Instalación de Dependencias</h3>
+                        <p>Python, Docker y herramientas de orquestación en cada nodo.</p>
+                    </div>
+                </div>
+                <div class="image-gallery">
+                    <figure class="gallery-item">
+                        <img appLightbox src="/assets/images/raspberry/paso-7.webp" alt="Instalación de dependencias"
+                            loading="lazy">
+                    </figure>
+                    <figure class="gallery-item">
+                        <img appLightbox src="/assets/images/raspberry/paso-8.webp" alt="Configuración de software" loading="lazy">
+                    </figure>
+                </div>
+            </div>
+
+            <div class="step-with-image">
+                <div class="step">
+                    <span class="step-number">5</span>
+                    <div class="step-content">
+                        <h3>Pruebas de Comunicación</h3>
+                        <p>Verificación de la conectividad y latencia entre nodos.</p>
+                    </div>
+                </div>
+                <div class="image-gallery">
+                    <figure class="gallery-item">
+                        <img appLightbox src="/assets/images/raspberry/paso-9.webp" alt="Pruebas de conectividad" loading="lazy">
+                    </figure>
+                    <figure class="gallery-item">
+                        <img appLightbox src="/assets/images/raspberry/paso-10.webp" alt="Verificación del sistema" loading="lazy">
+                    </figure>
+                    <figure class="gallery-item">
+                        <img appLightbox src="/assets/images/raspberry/paso-11.webp" alt="Sistema funcionando" loading="lazy">
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ventajas -->
+        <section class="content-section">
+            <h2>Ventajas de la Arquitectura Descentralizada</h2>
+            <p>
+                La principal ventaja de utilizar la Raspberry Pi 500 como nodo orquestador, en lugar de operar
+                los dispositivos de forma nativa e independiente, radica en la <strong>desacoplación de
+                    responsabilidades</strong>
+                y la <strong>optimización de recursos</strong>.
+            </p>
+            <p>
+                Al centralizar la gestión de peticiones, la lógica de control y la interfaz de usuario en la
+                Raspberry Pi, se libera a la Nvidia Jetson y al Mac Mini de tareas administrativas, permitiendo
+                que dediquen el <strong>100% de su capacidad de cómputo</strong> a los procesos intensivos de
+                Inteligencia Artificial.
+            </p>
+
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <span class="benefit-icon">🔐</span>
+                    <h4>Seguridad Centralizada</h4>
+                    <p>Punto de entrada único (Gateway) que simplifica la seguridad.</p>
+                </div>
+                <div class="benefit-card">
+                    <span class="benefit-icon">🔄</span>
+                    <h4>Comunicación Estandarizada</h4>
+                    <p>Comunicación uniforme entre plataformas heterogéneas (Linux/macOS).</p>
+                </div>
+                <div class="benefit-card">
+                    <span class="benefit-icon">📈</span>
+                    <h4>Escalabilidad</h4>
+                    <p>Facilita la escalabilidad futura sin interrumpir el flujo de trabajo.</p>
+                </div>
+                <div class="benefit-card">
+                    <span class="benefit-icon">⚡</span>
+                    <h4>Rendimiento Óptimo</h4>
+                    <p>Nodos de cálculo dedicados 100% a tareas de IA.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navegación -->
+        <nav class="article-nav">
+            <h3>Continuar explorando</h3>
+            <div class="nav-links">
+                <a routerLink="/fundamentos-ia" class="nav-link">
+                    <span class="nav-icon">🧠</span>
+                    <span>Fundamentos de la IA</span>
+                </a>
+                <a routerLink="/config-jetson" class="nav-link">
+                    <span class="nav-icon">🟢</span>
+                    <span>Configuración Jetson Nano</span>
+                </a>
+                <a routerLink="/config-mac" class="nav-link">
+                    <span class="nav-icon">🍎</span>
+                    <span>Configuración Mac Mini</span>
+                </a>
+            </div>
+        </nav>
+    </div>
+</article>

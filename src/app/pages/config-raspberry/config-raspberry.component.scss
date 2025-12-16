@@ -1,0 +1,362 @@
+.article-page {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.article-header {
+    text-align: center;
+    padding: 3rem 0;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 3rem;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+
+    &:hover {
+        text-decoration: underline;
+    }
+}
+
+.article-badge {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background: linear-gradient(135deg, #c51a4a, #8b1034);
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border-radius: 50px;
+    margin-bottom: 1rem;
+
+    &.raspberry {
+        background: linear-gradient(135deg, #c51a4a, #8b1034);
+    }
+}
+
+.article-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--text-color);
+    margin: 0 0 0.5rem;
+    line-height: 1.2;
+}
+
+.article-meta {
+    color: var(--text-muted);
+    font-size: 1rem;
+    margin: 0;
+}
+
+.article-content {
+    padding: 1rem 0;
+}
+
+.content-section {
+    margin-bottom: 3rem;
+
+    h2 {
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: var(--text-color);
+        margin: 0 0 1.5rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid #c51a4a;
+    }
+
+    h3 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: var(--text-color);
+        margin: 0 0 0.5rem;
+    }
+
+    p {
+        color: var(--text-muted);
+        line-height: 1.8;
+        margin-bottom: 1rem;
+    }
+
+    strong {
+        color: var(--text-color);
+    }
+}
+
+.feature-list {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0;
+
+    li {
+        padding: 1rem;
+        background: var(--surface-color);
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        margin-bottom: 0.75rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+    }
+}
+
+.info-box {
+    display: flex;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: #fce4ec;
+    border-radius: 12px;
+    border-left: 4px solid #c51a4a;
+    margin: 1.5rem 0;
+
+    .info-icon {
+        font-size: 1.5rem;
+        flex-shrink: 0;
+    }
+
+    p {
+        margin: 0;
+        color: var(--text-color);
+    }
+}
+
+// Architecture diagram
+.architecture-diagram {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 2rem;
+    background: var(--background-color);
+    border-radius: 16px;
+    margin: 2rem 0;
+}
+
+.node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.5rem 2rem;
+    background: var(--surface-color);
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+
+    &.master {
+        border-color: #c51a4a;
+        box-shadow: 0 0 0 4px rgba(197, 26, 74, 0.1);
+    }
+
+    &.worker {
+        min-width: 150px;
+    }
+}
+
+.node-icon {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.node-title {
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.node-role {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.connections {
+    display: flex;
+    gap: 100px;
+}
+
+.connection-line {
+    width: 2px;
+    height: 30px;
+    background: var(--border-color);
+}
+
+.workers {
+    display: flex;
+    gap: 2rem;
+}
+
+// Steps
+.steps-container {
+    margin: 2rem 0;
+}
+
+.step {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+
+    &:last-child {
+        margin-bottom: 0;
+    }
+}
+
+.step-number {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #c51a4a;
+    color: white;
+    border-radius: 50%;
+    font-weight: 700;
+}
+
+.step-content {
+    flex: 1;
+    padding-top: 0.25rem;
+
+    p {
+        margin: 0;
+    }
+}
+
+// Step with images
+.step-with-image {
+    margin-bottom: 3rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border-color);
+
+    &:last-child {
+        border-bottom: none;
+    }
+}
+
+.image-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.gallery-item {
+    margin: 0;
+
+    img {
+        width: 100%;
+        height: auto;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease;
+
+        &:hover {
+            transform: scale(1.02);
+        }
+    }
+}
+
+// Benefits grid
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin: 2rem 0;
+}
+
+.benefit-card {
+    padding: 1.5rem;
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    text-align: center;
+
+    .benefit-icon {
+        font-size: 2rem;
+        display: block;
+        margin-bottom: 0.75rem;
+    }
+
+    h4 {
+        margin: 0 0 0.5rem;
+        font-size: 1rem;
+        color: var(--text-color);
+    }
+
+    p {
+        margin: 0;
+        font-size: 0.85rem;
+        color: var(--text-muted);
+    }
+}
+
+// Navigation
+.article-nav {
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border-color);
+
+    h3 {
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--text-muted);
+        margin: 0 0 1.5rem;
+    }
+}
+
+.nav-links {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.5rem;
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 500;
+    transition: all 0.2s ease;
+
+    &:hover {
+        border-color: var(--primary-color);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .nav-icon {
+        font-size: 1.25rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .article-page {
+        padding: 1rem;
+    }
+
+    .article-title {
+        font-size: 1.75rem;
+    }
+
+    .workers {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .connections {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .connection-line {
+        width: 2px;
+        height: 20px;
+    }
+}

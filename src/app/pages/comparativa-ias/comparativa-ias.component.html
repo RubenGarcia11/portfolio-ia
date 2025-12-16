@@ -1,0 +1,180 @@
+<article class="article-page">
+    <div class="article-header">
+        <a routerLink="/" class="back-link">
+            <span aria-hidden="true">←</span> Volver al árbol
+        </a>
+
+        <span class="article-badge level3">Nivel 3</span>
+        <h1 class="article-title">Comparativa de IAs en Local</h1>
+        <p class="article-meta">Benchmarking de modelos en Mac Mini M4</p>
+    </div>
+
+    <div class="article-content">
+        <!-- Introducción -->
+        <section class="content-section">
+            <h2>Introducción</h2>
+            <p>
+                Esta documentación recoge los resultados de las <strong>pruebas de rendimiento (benchmarking)</strong>
+                realizadas sobre distintos modelos de lenguaje ejecutados localmente. El entorno de pruebas consiste
+                en un <strong>Mac mini</strong> equipado con el procesador <strong>M4</strong> y <strong>16 GB de
+                    memoria
+                    unificada</strong>, hardware que define el nuevo estándar de eficiencia en el borde.
+            </p>
+            <p>
+                El estudio se estructura en dos dimensiones críticas:
+            </p>
+            <ul class="feature-list">
+                <li>
+                    <strong>Análisis Cuantitativo:</strong> enfocado en la latencia y el caudal de datos mediante la
+                    medición de Tokens por Segundo (TPS), Tiempo al Primer Token (TTFT) y Tokens Totales.
+                </li>
+                <li>
+                    <strong>Validación Cualitativa:</strong> centrada en la capacidad de razonamiento lógico mediante
+                    una batería de acertijos que representan uno de los desafíos más complejos para la desambiguación
+                    semántica y el pensamiento lateral.
+                </li>
+            </ul>
+        </section>
+
+        <!-- Benchmark Screenshot -->
+        <section class="content-section">
+            <figure class="full-image">
+                <img appLightbox src="/assets/images/comparativa/benchmark.webp" alt="Benchmark de modelos IA" loading="lazy">
+                <figcaption>Benchmark de rendimiento de modelos ejecutados en Mac Mini M4</figcaption>
+            </figure>
+        </section>
+
+        <!-- Modelos -->
+        <section class="content-section">
+            <h2>Modelos Evaluados</h2>
+
+            <div class="model-cards">
+                <div class="model-card">
+                    <div class="model-header liquid">
+                        <span class="model-size">1.2B</span>
+                        <h3>Liquid Lfm2</h3>
+                    </div>
+                    <p class="model-subtitle">Velocidad Extrema vs. Coherencia Lógica</p>
+                    <p>Arquitectura ultra ligera (Small Language Model) que establece la línea base de latencia mínima y
+                        eficiencia extrema.</p>
+                </div>
+
+                <div class="model-card">
+                    <div class="model-header gemma">
+                        <span class="model-size">9B</span>
+                        <h3>Google Gemma 2</h3>
+                    </div>
+                    <p class="model-subtitle">El Estándar de Eficiencia Semántica</p>
+                    <p>Mayor densidad de parámetros para evaluar el compromiso entre consumo de recursos y capacidad de
+                        resolución de problemas complejos.</p>
+                </div>
+
+                <div class="model-card winner">
+                    <div class="model-header qwen">
+                        <span class="model-size">4B</span>
+                        <h3>Qwen3 VI</h3>
+                    </div>
+                    <p class="model-subtitle">🏆 El Equilibrio (Sweet Spot)</p>
+                    <p>El punto óptimo entre velocidad y capacidad de razonamiento. Único modelo en resolver el 100% de
+                        los acertijos lógicos.</p>
+                </div>
+
+                <div class="model-card">
+                    <div class="model-header qwen">
+                        <span class="model-size">8B</span>
+                        <h3>Qwen3 VI</h3>
+                    </div>
+                    <p class="model-subtitle">Razonamiento Excesivo (Overthinking)</p>
+                    <p>Variante más grande para analizar el escalado de rendimiento dentro de la misma arquitectura
+                        base.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Comparativa -->
+        <section class="content-section">
+            <h2>Comparativa de Modelos</h2>
+            <p>
+                Tras evaluar individualmente los cuatro modelos seleccionados, este análisis cruzado busca identificar
+                el <strong>compromiso ideal (trade-off)</strong> entre velocidad de inferencia, capacidad de
+                razonamiento
+                y experiencia de usuario.
+            </p>
+
+            <div class="comparison-aspects">
+                <div class="aspect">
+                    <h3>⚡ Velocidad vs. Inteligencia</h3>
+                    <p>La frontera de eficiencia donde más parámetros no siempre significa mejor rendimiento práctico.
+                    </p>
+                </div>
+                <div class="aspect">
+                    <h3>📝 Concisión vs. Verbosidad</h3>
+                    <p>Estilo de respuesta: algunos modelos priorizan Chain of Thought mientras otros son más directos.
+                    </p>
+                </div>
+                <div class="aspect">
+                    <h3>✅ Fiabilidad y Alucinaciones</h3>
+                    <p>Capacidad de mantener coherencia sin generar información falsa o entrar en bucles de repetición.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Veredicto -->
+        <section class="content-section">
+            <h2>Veredicto Final</h2>
+            <p class="question">¿Cuál es el mejor modelo para el M4?</p>
+
+            <div class="verdict-cards">
+                <div class="verdict-card winner">
+                    <span class="verdict-badge">🏆 Ganador Global</span>
+                    <h3>Qwen3 VI 4B</h3>
+                    <p>
+                        Es el modelo que <strong>mejor aprovecha el hardware</strong>. Ofrece una velocidad excelente
+                        (<strong>35 t/s</strong>) y fue el único capaz de resolver el <strong>100% de los acertijos
+                            lógicos</strong>, incluyendo el desafío de fechas. Su única desventaja es su verbosidad, que
+                        puede mitigarse con instrucciones de sistema (system prompt) pidiendo brevedad.
+                    </p>
+                </div>
+
+                <div class="verdict-card honorable">
+                    <span class="verdict-badge">🥈 Mención Honorífica</span>
+                    <h3>Gemma 2 9B</h3>
+                    <p>
+                        Ideal si se prioriza una <strong>interacción humana, educada y concisa</strong>. Es el modelo
+                        que se "siente" más inteligente en el trato, aunque carezca de la capacidad de profundidad
+                        lógica extrema del Qwen 4B para resolver paradojas temporales.
+                    </p>
+                </div>
+
+                <div class="verdict-card not-recommended">
+                    <span class="verdict-badge">❌ No Recomendado</span>
+                    <h3>Qwen3 VI 8B</h3>
+                    <p>
+                        En esta configuración específica, <strong>no aporta valor sobre la versión de 4B</strong>.
+                        Es más lento, consumió más memoria y mostró inestabilidad algorítmica (bucles de repetición).
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navegación -->
+        <nav class="article-nav">
+            <h3>Continuar explorando</h3>
+            <div class="nav-links">
+                <a routerLink="/config-mac" class="nav-link">
+                    <span class="nav-icon">🍎</span>
+                    <span>Configuración Mac Mini</span>
+                </a>
+                <a routerLink="/config-jetson" class="nav-link">
+                    <span class="nav-icon">🟢</span>
+                    <span>Configuración Jetson Nano</span>
+                </a>
+                <a routerLink="/config-raspberry" class="nav-link">
+                    <span class="nav-icon">🍓</span>
+                    <span>Configuración Raspberry Pi</span>
+                </a>
+            </div>
+        </nav>
+    </div>
+</article>

@@ -1,0 +1,53 @@
+<article class="skill-page" *ngIf="skill()">
+    <div class="skill-page__header">
+        <a routerLink="/" class="back-link">
+            <span aria-hidden="true">←</span> Volver al árbol
+        </a>
+
+        <div class="skill-page__icon" aria-hidden="true">{{ skill()!.icon }}</div>
+        <h1 class="skill-page__title">{{ skill()!.title }}</h1>
+        <p class="skill-page__description">{{ skill()!.description }}</p>
+
+        <div class="skill-page__meta">
+            <span class="level-badge">Nivel {{ skill()!.level }}</span>
+            <span class="status-badge" [class.completed]="skill()!.completed">
+                {{ skill()!.completed ? '✓ Completado' : 'En progreso' }}
+            </span>
+        </div>
+    </div>
+
+    <div class="skill-page__content">
+        <section class="content-section">
+            <h2>Contenido</h2>
+            <p>Aquí irá el contenido detallado de la tarea "{{ skill()!.title }}".</p>
+            <p>Puedes añadir documentación, código, imágenes y más recursos relacionados con este tema.</p>
+        </section>
+
+        <!-- Prerrequisitos -->
+        <section class="nav-section" *ngIf="prerequisites().length > 0">
+            <h3>Prerrequisitos</h3>
+            <div class="skill-links">
+                <a *ngFor="let prereq of prerequisites()" [routerLink]="'/' + prereq.id" class="skill-link">
+                    <span class="skill-link__icon">{{ prereq.icon }}</span>
+                    <span class="skill-link__title">{{ prereq.title }}</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Siguientes pasos -->
+        <section class="nav-section" *ngIf="nextSkills().length > 0">
+            <h3>Siguientes pasos</h3>
+            <div class="skill-links">
+                <a *ngFor="let next of nextSkills()" [routerLink]="'/' + next.id" class="skill-link">
+                    <span class="skill-link__icon">{{ next.icon }}</span>
+                    <span class="skill-link__title">{{ next.title }}</span>
+                </a>
+            </div>
+        </section>
+    </div>
+</article>
+
+<div class="not-found" *ngIf="!skill()">
+    <h1>Página no encontrada</h1>
+    <a routerLink="/">Volver al inicio</a>
+</div>

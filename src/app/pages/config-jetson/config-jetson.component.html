@@ -1,0 +1,214 @@
+<article class="article-page">
+    <div class="article-header">
+        <a routerLink="/" class="back-link">
+            <span aria-hidden="true">←</span> Volver al árbol
+        </a>
+
+        <span class="article-badge">Nivel 2</span>
+        <h1 class="article-title">Configuración Inicial Jetson Nano</h1>
+        <p class="article-meta">Ampliación de Sistemas Informáticos</p>
+    </div>
+
+    <div class="article-content">
+        <!-- Introducción -->
+        <section class="content-section">
+            <h2>Introducción</h2>
+            <p>
+                El componente especializado en Inteligencia Artificial de nuestra arquitectura es la <strong>Nvidia
+                    Jetson Orin Nano</strong>.
+                Este dispositivo representa el estado del arte en computación en el borde (Edge Computing), integrando
+                la arquitectura
+                GPU Nvidia Ampere en un formato embebido de bajo consumo.
+            </p>
+            <p>
+                Su inclusión en el clúster tiene como objetivo principal la descarga de tareas de paralelización masiva,
+                específicamente aquellas relacionadas con la <strong>inferencia de redes neuronales profundas</strong>
+                (Deep Learning)
+                y <strong>visión por computador</strong>.
+            </p>
+            <p>
+                A través de este nodo, el sistema adquiere capacidad de procesamiento tensorial nativo, utilizando el
+                ecosistema
+                de librerías <strong>CUDA</strong> y <strong>TensorRT</strong> para ejecutar modelos complejos con una
+                latencia mínima,
+                sin depender de servicios en la nube.
+            </p>
+        </section>
+
+        <!-- Unboxing -->
+        <section class="content-section">
+            <h2>Unboxing</h2>
+            <div class="image-gallery">
+                <figure class="gallery-item">
+                    <img appLightbox src="/assets/images/jetson/unboxing-1.webp" alt="Unboxing Jetson Nano - Caja" loading="lazy">
+                </figure>
+                <figure class="gallery-item">
+                    <img appLightbox src="/assets/images/jetson/unboxing-2.webp" alt="Unboxing Jetson Nano - Contenido"
+                        loading="lazy">
+                </figure>
+            </div>
+        </section>
+
+        <!-- Configuración Inicial -->
+        <section class="content-section">
+            <h2>Configuración Inicial</h2>
+            <p>
+                Al instalar la micro SD proporcionada por el profesor, podemos observar el panel de instalación de
+                Ubuntu.
+                Sin embargo, lo primero que aparece son las <strong>licencias de NVIDIA</strong> ya que este SO viene
+                preparado
+                y optimizado para usar en las Jetson.
+            </p>
+
+            <div class="image-gallery">
+                <figure class="gallery-item">
+                    <img appLightbox src="/assets/images/jetson/config-1.webp" alt="Configuración inicial - Licencias NVIDIA"
+                        loading="lazy">
+                </figure>
+                <figure class="gallery-item">
+                    <img appLightbox src="/assets/images/jetson/config-2.webp" alt="Configuración inicial - Panel Ubuntu"
+                        loading="lazy">
+                </figure>
+            </div>
+
+            <div class="info-box">
+                <span class="info-icon">💡</span>
+                <p>El sistema operativo viene preconfigurado con todas las herramientas de NVIDIA para desarrollo de IA.
+                </p>
+            </div>
+        </section>
+
+        <!-- Ollama -->
+        <section class="content-section">
+            <h2>Ollama</h2>
+            <p>En primer lugar instalamos Ollama con el script de instalación que aparece en su página web:</p>
+
+            <div class="code-block">
+                <code>curl -fsSL https://ollama.com/install.sh | sh</code>
+            </div>
+
+            <figure class="full-image">
+                <img appLightbox src="/assets/images/jetson/screenshot-1.webp" alt="Instalación de Ollama" loading="lazy">
+                <figcaption>Instalación de Ollama mediante script</figcaption>
+            </figure>
+
+            <p>
+                En segundo lugar usamos Ollama para lanzar el modelo <strong>Ministral de 3 billones de
+                    parámetros</strong>.
+                Ollama detecta que no lo tenemos en local y comienza a descargarlo.
+            </p>
+
+            <div class="image-gallery">
+                <figure class="gallery-item">
+                    <img appLightbox src="/assets/images/jetson/ollama-1.webp" alt="Ollama - Descarga del modelo" loading="lazy">
+                </figure>
+                <figure class="gallery-item">
+                    <img appLightbox src="/assets/images/jetson/ollama-2.webp" alt="Ollama - Proceso de instalación" loading="lazy">
+                </figure>
+                <figure class="gallery-item">
+                    <img appLightbox src="/assets/images/jetson/ollama-3.webp" alt="Ollama - Modelo instalado" loading="lazy">
+                </figure>
+            </div>
+
+            <div class="warning-box">
+                <span class="warning-icon">⚠️</span>
+                <div>
+                    <strong>Problema encontrado:</strong>
+                    <p>
+                        Al finalizar la descarga, lanza un error indicando que no puede cargar el modelo ya que no hay
+                        espacio suficiente.
+                        Limpiamos la cache, pero posteriormente comprobamos que ese modelo en concreto, aun siendo
+                        pequeño,
+                        ocupaba más memoria de la que disponemos.
+                    </p>
+                </div>
+            </div>
+
+            <figure class="full-image">
+                <img appLightbox src="/assets/images/jetson/screenshot-2.webp" alt="Error de memoria Ollama" loading="lazy">
+                <figcaption>Error por falta de memoria</figcaption>
+            </figure>
+
+            <p>Con esto concluiríamos con la instalación de Ollama.</p>
+        </section>
+
+        <!-- Jtop -->
+        <section class="content-section">
+            <h2>Jtop - Monitor de Recursos</h2>
+            <p>
+                Para monitorear los recursos que utilizamos, vamos a utilizar la herramienta
+                <a href="https://github.com/rbonghi/jetson_stats" target="_blank" rel="noopener">jtop</a>,
+                que es un monitor de recursos derivado de TOP de Linux. Sin embargo, esta herramienta está hecha
+                específicamente para que funcione con las Jetsons.
+            </p>
+
+            <h3>Pruebas de Rendimiento</h3>
+            <p>
+                Para llevar a cabo las pruebas de rendimiento, corremos el modelo <strong>qwen2.5 de 3 billones de
+                    parámetros</strong>
+                y le pedimos que nos cuente un cuento para tener suficiente tiempo para observar los consumos,
+                temperaturas y porcentaje de uso de la GPU.
+            </p>
+
+            <div class="image-gallery">
+                <figure class="gallery-item">
+                    <img appLightbox src="/assets/images/jetson/jtop-1.webp" alt="Jtop - Vista general" loading="lazy">
+                </figure>
+                <figure class="gallery-item">
+                    <img appLightbox src="/assets/images/jetson/jtop-2.webp" alt="Jtop - Uso de GPU" loading="lazy">
+                </figure>
+                <figure class="gallery-item">
+                    <img appLightbox src="/assets/images/jetson/jtop-3.webp" alt="Jtop - Temperaturas" loading="lazy">
+                </figure>
+            </div>
+
+            <figure class="full-image">
+                <img appLightbox src="/assets/images/jetson/screenshot-3.webp" alt="Screenshot Jtop en terminal" loading="lazy">
+                <figcaption>Monitor Jtop mostrando estadísticas en tiempo real</figcaption>
+            </figure>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-value">~100%</span>
+                    <span class="stat-label">Uso de GPU</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value">47° → 53.3°</span>
+                    <span class="stat-label">Temperatura</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value">5.3W → 16W</span>
+                    <span class="stat-label">Consumo Eléctrico</span>
+                </div>
+            </div>
+
+            <div class="image-gallery two-cols">
+                <figure class="gallery-item">
+                    <img appLightbox src="/assets/images/jetson/screenshot-4.webp" alt="Estadísticas adicionales" loading="lazy">
+                </figure>
+                <figure class="gallery-item">
+                    <img appLightbox src="/assets/images/jetson/screenshot-5.webp" alt="Resultado final" loading="lazy">
+                </figure>
+            </div>
+        </section>
+
+        <!-- Navegación -->
+        <nav class="article-nav">
+            <h3>Continuar explorando</h3>
+            <div class="nav-links">
+                <a routerLink="/fundamentos-ia" class="nav-link">
+                    <span class="nav-icon">🧠</span>
+                    <span>Fundamentos de la IA</span>
+                </a>
+                <a routerLink="/config-raspberry" class="nav-link">
+                    <span class="nav-icon">🍓</span>
+                    <span>Configuración Raspberry Pi</span>
+                </a>
+                <a routerLink="/config-mac" class="nav-link">
+                    <span class="nav-icon">🍎</span>
+                    <span>Configuración Mac Mini</span>
+                </a>
+            </div>
+        </nav>
+    </div>
+</article>
